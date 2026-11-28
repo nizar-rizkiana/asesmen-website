@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asesmen Koding - HTML &amp; Bootstrap</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<div class="topbar no-print"><div class="container d-flex align-items-center gap-2"><i class="bi bi-braces-asterisk fs-4"></i><b>Asesmen Koding</b></div></div>
+<main class="container py-4">
+
+<section id="v-home" class="view">
+ <div class="row justify-content-center"><div class="col-lg-7">
+ <div class="card card-main p-4 p-md-5">
+  <div class="text-center mb-4">
+    <img src="assets/logo-codecraft.png" alt="" width="120px">
+   <h1 class="fw-bold text-primary mb-1">ASESMEN KODING</h1><p class="lead text-secondary mb-0">Materi HTML &amp; Bootstrap</p></div>
+  <p class="text-secondary">Kerjakan asesmen ini secara mandiri dan jujur. Jawaban tersimpan otomatis, nilai dihitung otomatis setelah Anda menyelesaikan asesmen.</p>
+  <div class="row g-2 mb-4 text-center">
+   <div class="col-6 col-md-3"><div class="tile"><b>25</b><small>soal</small></div></div>
+   <div class="col-6 col-md-3"><div class="tile"><b>60</b><small>menit</small></div></div>
+   <div class="col-12 col-md-6"><div class="tile text-start small"><i class="bi bi-ui-checks"></i> 10 Pilihan Ganda · 5 Isian Singkat<br><i class="bi bi-diagram-2"></i> 5 Menjodohkan · 5 Coding HTML/Bootstrap</div></div>
+  </div>
+  <form id="idForm" novalidate>
+   <div class="mb-3"><label class="form-label fw-semibold" for="inName">Nama lengkap</label><input id="inName" class="form-control form-control-lg" required minlength="3" maxlength="60" autocomplete="off"><div class="invalid-feedback">Isi nama lengkap (minimal 3 karakter).</div></div>
+   <div class="row g-3 mb-4">
+    <div class="col-7"><label class="form-label fw-semibold" for="inCls">Kelas</label><input id="inCls" class="form-control form-control-lg" required maxlength="20" placeholder="mis. XI RPL 1" autocomplete="off"><div class="invalid-feedback">Isi kelas.</div></div>
+    <div class="col-5"><label class="form-label fw-semibold" for="inAbsen">No. absen</label><input id="inAbsen" type="number" min="1" max="99" class="form-control form-control-lg" required><div class="invalid-feedback">Isi 1–99.</div></div>
+   </div>
+   <button class="btn btn-primary btn-lg w-100 fw-bold">MULAI ASESMEN <i class="bi bi-arrow-right"></i></button>
+  </form>
+  <div class="text-center mt-4"><a href="#" id="goTeacher" class="small text-secondary"><i class="bi bi-person-lock"></i> Panel guru</a></div>
+ </div></div></div>
+</section>
+
+<section id="v-confirm" class="view d-none">
+ <div class="row justify-content-center"><div class="col-lg-6"><div class="card card-main p-4 p-md-5">
+  <h3 class="fw-bold text-primary">Konfirmasi identitas</h3>
+  <table class="table mb-3"><tbody id="cfInfo"></tbody></table>
+  <ul class="small text-secondary">
+   <li>Durasi 60 menit, dimulai saat Anda menekan tombol mulai.</li>
+   <li>Jawaban tersimpan otomatis selama asesmen berlangsung.</li>
+   <li>Jika halaman ter-refresh, Anda dapat melanjutkan dari jawaban terakhir.</li>
+  </ul>
+  <div class="d-flex gap-2"><button id="cfBack" class="btn btn-outline-primary">Ubah data</button><button id="cfStart" class="btn btn-primary flex-grow-1 fw-bold">MULAI MENGERJAKAN</button></div>
+ </div></div></div>
+</section>
+
+<section id="v-exam" class="view d-none">
+ <div class="card card-main p-3 mb-3 exam-head sticky-top">
+  <div class="row g-2 align-items-center">
+   <div class="col-md-4"><b id="exName"></b><div class="small text-secondary" id="exCls"></div></div>
+   <div class="col-md-5"><div class="d-flex justify-content-between small"><span>Progress</span><span id="exProg"></span></div><div class="progress"><div id="exBar" class="progress-bar"></div></div></div>
+   <div class="col-md-3 text-md-end"><span id="timer" class="timer"><i class="bi bi-stopwatch"></i> <span id="timerTxt">60:00</span></span></div>
+  </div>
+ </div>
+ <div class="row g-3">
+  <div class="col-lg-9">
+   <div class="card card-main p-3 p-md-4"><div id="qBody"></div>
+    <hr><div class="d-flex justify-content-between">
+     <button id="bPrevQ" class="btn btn-outline-primary"><i class="bi bi-arrow-left"></i> Sebelumnya</button>
+     <button id="bNextQ" class="btn btn-primary">Selanjutnya <i class="bi bi-arrow-right"></i></button></div>
+   </div>
+  </div>
+  <div class="col-lg-3"><div class="card card-main p-3">
+   <b class="mb-2">Nomor soal</b><div id="navGrid" class="nav-grid"></div>
+   <div class="small mt-3 text-secondary"><span class="dot" style="background:#fff;border:1px solid #94a3b8"></span> Belum dijawab<br><span class="dot" style="background:#16a34a"></span> Sudah dijawab<br><span class="dot" style="background:#f59e0b"></span> Ditandai</div>
+   <button id="bFinish" class="btn btn-success w-100 mt-3 fw-bold"><i class="bi bi-check2-circle"></i> Selesaikan Asesmen</button>
+  </div></div>
+ </div>
+</section>
+
+<section id="v-result" class="view d-none"></section>
+<section id="v-review" class="view d-none"></section>
+<section id="v-teacher" class="view d-none"></section>
+</main>
+
+<div class="modal fade" id="warnModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+ <div class="modal-dialog modal-fullscreen"><div class="modal-content bg-danger text-white">
+  <div class="modal-body d-flex align-items-center justify-content-center"><div class="text-center" style="max-width:520px">
+   <i class="bi bi-exclamation-triangle-fill display-1"></i><h1 class="fw-bold">PERINGATAN!</h1>
+   <p class="fs-5">Anda terdeteksi meninggalkan halaman asesmen atau berpindah ke tab lain. Silakan kembali mengerjakan asesmen dengan jujur dan bertanggung jawab.</p>
+   <p>Untuk menutup peringatan ini, silakan masukkan kode khusus dari pengawas.</p>
+   <p>Jumlah pelanggaran tercatat: <b id="warnCount">0</b></p>
+   <form id="warnForm" novalidate>
+    <input id="warnCode" class="form-control form-control-lg text-center mb-2" autocomplete="off" placeholder="Kode dari pengawas">
+    <div id="warnErr" class="fw-bold bg-white text-danger rounded p-2 mb-2 d-none">Kode yang Anda masukkan salah!</div>
+    <button class="btn btn-light btn-lg w-100 fw-bold">KONFIRMASI</button>
+   </form>
+  </div></div>
+ </div></div>
+</div>
+
+<div class="modal fade" id="finModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+ <div class="modal-header"><h5 class="modal-title">Selesaikan asesmen?</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+ <div class="modal-body" id="finMsg"></div>
+ <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Kembali mengerjakan</button><button id="finOk" class="btn btn-success fw-bold">Ya, kumpulkan</button></div>
+</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/grading.js"></script>
+<script src="js/exam.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
